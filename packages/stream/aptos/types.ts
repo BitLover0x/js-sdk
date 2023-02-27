@@ -1,29 +1,10 @@
 import { WalletContextState } from "@manahippo/aptos-wallet-adapter";
 import BN from "bn.js";
 
-import { IRecipient } from "../common/types";
 import { getNumberFromBN } from "../common/utils";
 
 export interface ICreateStreamAptosExt {
   senderWallet: WalletContextState;
-}
-
-type MetadataId = string;
-
-export interface CreateMultiError {
-  recipient: string;
-  error: string;
-}
-
-export interface IMultiTransactionResult {
-  txs: string[];
-  metadatas: MetadataId[];
-  metadataToRecipient: Record<MetadataId, IRecipient>;
-  errors: CreateMultiError[];
-}
-
-export interface ITransactionResult {
-  txId: string;
 }
 
 export type ITransactionAptosExt = ICreateStreamAptosExt & {
